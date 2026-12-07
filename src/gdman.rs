@@ -359,7 +359,7 @@ fn get_link_target(link_path: &PathBuf) -> Result<PathBuf, String> {
 
 #[cfg(windows)]
 fn get_link_target(link_path: &PathBuf) -> Result<PathBuf, String> {
-    let target = lnk::ShellLink::open(link_path, WINDOWS_1252)
+    let target = lnk::ShellLink::open(link_path, lnk::encoding::WINDOWS_1252)
         .map_err(|e| format!("Failed to open Godot shortcut: {e}"))?;
 
     log::trace!("Found lnk data {:#?}", target);
