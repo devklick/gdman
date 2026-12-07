@@ -7,6 +7,7 @@ use std::{
 use async_zip::tokio::read::seek::ZipFileReader;
 use indicatif::{ProgressBar, ProgressStyle};
 use reqwest::{header, Url};
+use semver::VersionReq;
 use tokio::{
     fs::{create_dir_all, File, OpenOptions},
     io::{AsyncWriteExt, BufReader},
@@ -144,6 +145,38 @@ pub fn uninstall_version(version: &GodotVersionInfo) -> Result<(), String> {
     }
     Ok(())
 }
+
+pub fn activate_closest_match_if_installed(
+    version_like: &Option<VersionReq>, 
+    platform: &Platform, 
+    architecture: &Architecture, 
+    flavour: &Flavour) -> Result<bool, String> {
+
+        let mut candidate: Option<GodotVersionInfo> = None;
+        let installed_versions = get_installed_versions()?;
+        for installed_version in installed_versions {
+            if &installed_version.name_parts.architecture != architecture
+                || &installed_version.name_parts.flavour != flavour
+                || &installed_version.name_parts.platform != platform {
+                    continue;
+                }
+
+            if let Some(v) = version_like {
+                if v.matches(&installed_version.name_parts.version) 
+                    && candidate.clone().is_none_or(|f| f.name_parts.version.gt(&installed_version.name_parts.version)) {
+                    candidate = Some(installed_version);
+                }
+            }
+            else if candidate.clone().is_none_or(|c| installed_version.name_parts.version.gt(&c.name_parts.version)) {
+                candidate = Some(installed_version)
+            }
+        }
+        match candidate {
+            Some(c) => activate_by_name_if_installed(&c.name_parts.version_name),
+            None => Err(format!("No matching version is installed"))
+        }
+}
+
 /**
  * Checks if an exact version was specified, and if so, checks if it's already
  * installed on the system. If it's found to already be installed, that version
