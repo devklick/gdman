@@ -359,22 +359,26 @@ fn get_link_target(link_path: &PathBuf) -> Result<PathBuf, String> {
 
 #[cfg(windows)]
 fn get_link_target(link_path: &PathBuf) -> Result<PathBuf, String> {
-    let target = lnk::ShellLink::open(link_path).unwrap();
+    let target = lnk::ShellLink::open(link_path, WINDOWS_1252)
+        .map_err(|e| format!("Failed to open Godot shortcut: {e}"))?;
+
     log::trace!("Found lnk data {:#?}", target);
 
-    let working_dir = target
+    let string_data = target.string_data();
+
+    let working_dir = string_data
         .working_dir()
-        .as_ref()
-        .expect("Godot shortcut has no working directory");
+        .as_deref()
+        .ok_or("Godot shortcut has no working directory")?;
 
-    let relative_path = target
+    let relative_path = string_data
         .relative_path()
-        .as_ref()
-        .expect("Godot shortcut has no relative path");
+        .as_deref()
+        .ok_or("Godot shortcut has no relative path")?;
 
-    let target_path = PathBuf::from_iter([working_dir, relative_path]);
+    let target_path = PathBuf::from(working_dir).join(relative_path);
 
-    return Ok(target_path);
+    Ok(target_path)
 }
 
 #[cfg(any(windows, target_os = "linux"))]
