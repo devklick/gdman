@@ -2,7 +2,8 @@ use clap::{Parser, Subcommand};
 
 use crate::commands::{
     current::CurrentVersionCommand, install::InstallVersionCommand, list::ListVersionsCommand,
-    uninstall::UninstallVersionsCommand, update::UpdateVersionCommand,
+    set_current::SetCurrentVersionCommand, uninstall::UninstallVersionsCommand,
+    update::UpdateVersionCommand,
 };
 
 #[derive(Parser)]
@@ -39,4 +40,9 @@ pub enum Commands {
 
     #[command(about = "Update the currently-active version of Godot")]
     Update(UpdateVersionCommand),
+
+    #[command(
+        about = "Sets the active version of Godot to a version that's already installed on the system"
+    )]
+    SetCurrent(SetCurrentVersionCommand),
 }

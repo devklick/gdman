@@ -28,6 +28,7 @@ async fn main() -> ExitCode {
         Commands::Current(current) => current.run().await,
         Commands::List(list) => list.run().await,
         Commands::Update(update) => update.run().await,
+        Commands::SetCurrent(set_current) => set_current.run().await,
     };
 
     return match res {

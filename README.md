@@ -14,6 +14,7 @@ Supported commands:
 - [`update`](#uninstall-command)
 - [`uninstall`](#update-command)
 - [`current`](#current-command)
+- [`set-current`](#set-current-command)
 - [`list`](#list-command)
 
 ### Install gdman
@@ -89,6 +90,12 @@ One of the benefits of using gdman is that a single godot shortcut is used - the
 To list the version of Godot that is currently active on the system, you can use the `gdman current` command.
 
 For more info, run `gdman current --help`.
+
+### Set Current Command
+
+To switch to another version of Godot that's already installed on the system, the `set-current` command can be used. It accepts either the `--version` argument (see [Using the `--version` argument](#using-the---version-argument) for more), or `--latest` argument.
+
+For more info, run `gdman set-current --help`.
 
 ### List Command
 
