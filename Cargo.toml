@@ -9,19 +9,19 @@ license = "MIT"
 [dependencies]
 async_zip = { version = "0.0.17", features = ["deflate", "tokio", "tokio-fs"] }
 chrono = { version = "0.4.38", features = ["serde"] }
-clap = { version = "4.5.19", features = ["derive"] }
-fern = { version = "0.6.2", features = ["colored"] }
-futures-lite = "2.3.0"
-indicatif = "0.17.8"
+fern = { version = "0.7.1", features = ["colored"] }
+clap = { version = "4.5.23", features = ["derive"] }
+indicatif = "0.17.9"
+futures-lite = "2.5.0"
 log = "0.4.22"
-regex = "1.11.0"
 reqwest = { version = "0.12.12", features = ["json"] }
+regex = "1.11.1"
 semver = "1.0.23"
-serde = { version = "1.0.210", features = ["derive"] }
+serde = { version = "1.0.217", features = ["derive"] }
 stderrlog = "0.6.0"
 strum = "0.26.3"
 strum_macros = "0.26.4"
-tokio = { version = "1.40.0", features = ["fs", "macros", "rt-multi-thread"] }
+tokio = { version = "1.42.0", features = ["fs", "macros", "rt-multi-thread"] }
 tokio-util = "0.7.12"
 
 [target.'cfg(windows)'.dependencies]
@@ -30,7 +30,7 @@ lnk = "0.5.1"
 
 [target.'cfg(unix)'.dependencies]
 symlink = "0.1.0"
-openssl = { version = "0.10.59", features = ["vendored"] }
+openssl = { version = "0.10.68", features = ["vendored"] }
 
 # The profile that 'cargo dist' will build with
 [profile.dist]
