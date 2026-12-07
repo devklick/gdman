@@ -20,7 +20,7 @@ semver = "1.0.23"
 serde = { version = "1.0.217", features = ["derive"] }
 stderrlog = "0.6.0"
 strum = "0.26.3"
-strum_macros = "0.26.4"
+strum_macros = "0.28.0"
 tokio = { version = "1.42.0", features = ["fs", "macros", "rt-multi-thread"] }
 tokio-util = "0.7.12"
 
