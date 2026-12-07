@@ -9,8 +9,8 @@ license = "MIT"
 [dependencies]
 async_zip = { version = "0.0.17", features = ["deflate", "tokio", "tokio-fs"] }
 chrono = { version = "0.4.38", features = ["serde"] }
+fern = { version = "0.7.1", features = ["colored"] }
 clap = { version = "4.5.23", features = ["derive"] }
-fern = { version = "0.6.2", features = ["colored"] }
 indicatif = "0.17.9"
 futures-lite = "2.5.0"
 log = "0.4.22"
